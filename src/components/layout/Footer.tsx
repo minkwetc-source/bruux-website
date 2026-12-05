@@ -111,7 +111,13 @@ export function Footer() {
             </a>
           </p>
           <p className="font-ui text-[11px] uppercase tracking-label text-text-tertiary">
-            Libreville · Gabon
+            <Link href="/mentions-legales" className="hover:text-accent">
+              Mentions légales
+            </Link>
+            {" · "}
+            <Link href="/confidentialite" className="hover:text-accent">
+              Confidentialité
+            </Link>
           </p>
         </div>
       </div>
