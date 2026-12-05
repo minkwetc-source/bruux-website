@@ -30,9 +30,9 @@ export const metadata: Metadata = {
 
 const SOCIALS = [
   {
-    href: "https://wa.me/24105500807",
+    href: "https://wa.me/24165500807",
     label: "WhatsApp",
-    handle: "+241 05 50 08 07",
+    handle: "+241 65 50 08 07",
     Icon: WhatsAppIcon,
     accent: "hover:border-[#25D366] hover:text-[#25D366]",
   },
