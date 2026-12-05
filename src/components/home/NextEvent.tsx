@@ -9,7 +9,7 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import type { EventRow } from "@/lib/supabase/types";
 
 const FALLBACK_AFFICHE = "/images/events/night-class-affiche.jpg";
-const DEFAULT_WHATSAPP = "https://wa.me/24165500807";
+const DEFAULT_WHATSAPP = "https://wa.me/24105500807";
 
 type TimeLeft = { d: number; h: number; m: number; s: number };
 const ZERO: TimeLeft = { d: 0, h: 0, m: 0, s: 0 };

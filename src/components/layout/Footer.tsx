@@ -19,7 +19,7 @@ const SOCIALS = [
     Icon: TikTokIcon,
   },
   {
-    href: whatsappLink("24165500807"),
+    href: whatsappLink("24105500807"),
     label: "WhatsApp",
     Icon: WhatsAppIcon,
   },
