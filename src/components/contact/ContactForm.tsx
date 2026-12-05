@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Check, Send } from "lucide-react";
 import { FloatingInput, FloatingTextarea } from "./FloatingInput";
-import { cn } from "@/lib/utils";
+import { cn, mailtoLink } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -19,8 +19,11 @@ export function ContactForm() {
     e.preventDefault();
     if (status === "submitting") return;
     setStatus("submitting");
-    // Stub : pas de backend pour le moment.
-    await new Promise((r) => window.setTimeout(r, 700));
+    // No mail backend: open the visitor's mail app with the message prefilled.
+    window.location.href = mailtoLink(
+      `[Site BRUUX] ${subject || "Contact"}`,
+      `Nom : ${name}\nE-mail : ${email}\n\n${message}`,
+    );
     setStatus("success");
     setName("");
     setEmail("");
@@ -81,7 +84,7 @@ export function ContactForm() {
       >
         {status === "success" ? (
           <>
-            <Check size={14} /> Message envoyé
+            <Check size={14} /> Message prêt
           </>
         ) : status === "submitting" ? (
           "Envoi…"
@@ -94,7 +97,7 @@ export function ContactForm() {
 
       {status === "success" && (
         <p className="font-body text-xs text-text-secondary">
-          On revient vers toi sous 48h. Merci.
+          Ton application e-mail s’est ouverte avec ton message : appuie sur Envoyer. On revient vers toi sous 48h.
         </p>
       )}
     </form>

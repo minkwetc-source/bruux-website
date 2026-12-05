@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Instagram, Send } from "lucide-react";
 import { TikTokIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { whatsappLink } from "@/lib/utils";
+import { mailtoLink, whatsappLink } from "@/lib/utils";
 
 const SOCIALS = [
   {
@@ -135,8 +135,11 @@ function Newsletter() {
     e.preventDefault();
     if (!email || status === "loading") return;
     setStatus("loading");
-    // TODO: brancher sur supabase.from("subscribers").insert({ email })
-    await new Promise((r) => setTimeout(r, 600));
+    // No mail backend: open the visitor's mail app with the request prefilled.
+    window.location.href = mailtoLink(
+      "[Newsletter BRUUX] Inscription",
+      `Merci de m’inscrire à la newsletter BRUUX : ${email}`,
+    );
     setStatus("success");
     setEmail("");
   };

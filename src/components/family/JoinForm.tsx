@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Check, Send } from "lucide-react";
 import type { MemberSection } from "@/lib/supabase/types";
-import { cn } from "@/lib/utils";
+import { cn, mailtoLink } from "@/lib/utils";
 
 const ROLE_OPTIONS: { value: MemberSection | ""; label: string }[] = [
   { value: "", label: "Choisis un univers" },
@@ -27,8 +27,12 @@ export function JoinForm() {
     e.preventDefault();
     if (status === "submitting") return;
     setStatus("submitting");
-    // Stub : pas de backend pour le moment — placeholder ~700ms.
-    await new Promise((r) => window.setTimeout(r, 700));
+    // No mail backend: open the visitor's mail app with the application prefilled.
+    const roleLabel = ROLE_OPTIONS.find((o) => o.value === role)?.label ?? "";
+    window.location.href = mailtoLink(
+      `[#BRUXFAMILLY] Candidature de ${name}`,
+      `Nom : ${name}\nInstagram : ${instagram}\nUnivers : ${roleLabel}\n\n${motivation}`,
+    );
     setStatus("success");
     setName("");
     setInstagram("");
@@ -123,7 +127,7 @@ export function JoinForm() {
 
       {status === "success" && (
         <p className="font-body text-xs text-text-secondary">
-          On revient vers toi sous 7 jours par DM Instagram. À très vite.
+          Ton application e-mail s’est ouverte avec ta candidature : appuie sur Envoyer. On revient vers toi sous 7 jours par DM Instagram.
         </p>
       )}
     </form>

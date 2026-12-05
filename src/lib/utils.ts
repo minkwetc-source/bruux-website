@@ -76,3 +76,14 @@ export function whatsappLink(phone: string, message?: string): string {
   const base = `https://wa.me/${cleanPhone}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+export const CONTACT_EMAIL = "contact@bruuux.com";
+
+/**
+ * Build a mailto: link to the BRUUX inbox, prefilled with a subject and body.
+ * Used by the public forms, which have no mail backend: the visitor's own mail
+ * app opens with the message ready to send.
+ */
+export function mailtoLink(subject: string, body: string): string {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
