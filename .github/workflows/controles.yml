@@ -1,0 +1,44 @@
+# Automatic checks on every push and pull request (free GitHub Actions minutes).
+# Blocks: TypeScript errors, lint errors, leaked secrets, and critical npm vulnerabilities.
+name: Controles qualite et securite
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday 06:00 UTC: catches new advisories without code changes
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Lint
+        run: npx next lint
+      # Next 14 still has advisories fixed only in Next 15.5+ (image optimizer).
+      # Reported here, not blocking, until the planned upgrade to Next 15.5.
+      # After that upgrade: remove continue-on-error so a critical advisory fails the build.
+      - name: Vulnerable dependencies (report)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=critical
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (gitleaks)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks detect --source . --redact --no-banner -v
