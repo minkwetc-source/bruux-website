@@ -1,3 +1,6 @@
+const CLOUD_NAME =
+  process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? process.env.CLOUDINARY_CLOUD_NAME;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -7,7 +10,9 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
-        pathname: "/**",
+        // Only our own Cloudinary account: res.cloudinary.com/** would let anyone
+        // push images from any Cloudinary account through our optimizer.
+        pathname: CLOUD_NAME ? `/${CLOUD_NAME}/**` : "/**",
       },
     ],
   },
