@@ -89,6 +89,9 @@ export const metadata: Metadata = {
       "Entertainment company gabonaise. Événements, contenus, mannequinat.",
     images: ["/images/events/night-class-affiche.jpg"],
   },
+  other: {
+    "facebook-domain-verification": "0nd6x69pgh8nwktkitkni477qs3rtv",
+  },
   robots: {
     index: true,
     follow: true,

@@ -32,6 +32,7 @@ const NAV_COLS = [
       { href: "/evenements", label: "BRUX Event" },
       { href: "/blog", label: "BRUX House" },
       { href: "/galerie", label: "Division Artistique" },
+      { href: "/coach-cafop", label: "Coach CAFOP" },
     ],
   },
   {
@@ -103,7 +104,11 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-border-subtle pt-8 md:flex-row md:items-center md:justify-between">
           <p className="font-body text-xs text-text-tertiary">
-            © 2026 BRUUX. Tous droits réservés.
+            © 2026 LE BRUUX — ENTREE 1ER CITE, Rond-point chaud chaud, BP 111,
+            Akanda, Gabon — +241 65 50 08 07 —{" "}
+            <a href="mailto:contact@bruuux.com" className="hover:text-accent">
+              contact@bruuux.com
+            </a>
           </p>
           <p className="font-ui text-[11px] uppercase tracking-label text-text-tertiary">
             Libreville · Gabon
