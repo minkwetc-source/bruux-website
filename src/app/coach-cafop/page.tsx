@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 
 const SHOP_URL = "https://klhujnnq.mychariow.com";
+// Coach number in the 8-digit form WhatsApp knows (tested: shows "Coach CAFOP").
+const COACH_WHATSAPP_URL = "https://wa.me/24107735736?text=Bonjour";
 
 export const metadata: Metadata = {
   title: "Coach CAFOP, un service de LE BRUUX",
@@ -64,18 +66,28 @@ export default function CoachCafopPage() {
           </ul>
 
           <p className="mt-10 font-body text-base text-text-primary">
-            <strong>Essai gratuit de 3 jours</strong>, puis un Pass au choix.
-            Le coach ouvre en décembre : le numéro WhatsApp sera publié ici.
+            <strong>Essai gratuit de 3 jours</strong> : écris « Bonjour » au
+            coach sur WhatsApp, au +241 07 73 57 36. Ensuite, un Pass au choix.
           </p>
 
-          <a
-            href={SHOP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center bg-accent px-6 py-4 font-body text-xs font-semibold uppercase tracking-button text-bg-primary transition-colors duration-200 hover:bg-accent-hover"
-          >
-            Voir les Pass
-          </a>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href={COACH_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-accent px-6 py-4 font-body text-xs font-semibold uppercase tracking-button text-bg-primary transition-colors duration-200 hover:bg-accent-hover"
+            >
+              Essayer 3 jours gratuits
+            </a>
+            <a
+              href={SHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center border border-accent px-6 py-4 font-body text-xs font-semibold uppercase tracking-button text-accent transition-colors duration-200 hover:bg-accent hover:text-bg-primary"
+            >
+              Voir les Pass
+            </a>
+          </div>
 
           <p className="mt-12 font-body text-sm text-text-secondary">
             Coach CAFOP est un service indépendant de préparation. Il n&apos;a
